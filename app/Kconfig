@@ -53,3 +53,8 @@ config LED_CUSTOM_BLINK_PATTERN
 endmenu
 endif # LED_ADVANCED
 endif
+
+config APP_HEARTBEAT_PERIOD_MS
+    int "App heartbeat period (ms)"
+    default 500
+    range 100 2000
