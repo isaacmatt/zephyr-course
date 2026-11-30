@@ -1,0 +1,15 @@
+identifier: course_nrf52840/nrf52811
+name: nRF52840-DK-NRF52811
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 24
+flash: 192
+supported:
+  - counter
+  - pwm
+  - netif:openthread
+  - gpio
+vendor: nordic
