@@ -1,0 +1,6 @@
+board:
+  name: course_nrf52840_scratch
+  full_name: Course nRF52840 From Scratch
+  vendor: nordic
+  socs:
+    - name: nrf52840
