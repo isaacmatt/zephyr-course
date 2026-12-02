@@ -1,0 +1,8 @@
+description: GPIO LED exposed through the Sensor API for the lecture 6 exercise
+compatible: "course,led-sensor"
+include: base.yaml
+properties:
+  gpios:
+    type: phandle-array
+    required: true
+    description: LED GPIO including its active polarity

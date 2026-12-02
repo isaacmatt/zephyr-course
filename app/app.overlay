@@ -1,12 +1,18 @@
-/{
+#include <zephyr/dt-bindings/gpio/gpio.h>
 
-aliases{
-        app-led = &led0;
-
-
-
-
+/ {
+    aliases {
+        app-led = &led_sensor;
     };
 
+    led_sensor: led-sensor {
+        compatible = "course,led-sensor";
+        /* nRF52840 DK LED0: active-low P0.13. */
+        gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
+        status = "okay";
+    };
+};
 
+&gpiote {
+    status = "okay";
 };

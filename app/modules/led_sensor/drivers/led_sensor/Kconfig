@@ -1,0 +1,9 @@
+config COURSE_LED_SENSOR
+    bool "Course LED sensor driver"
+    default y
+    depends on SENSOR
+    depends on DT_HAS_COURSE_LED_SENSOR_ENABLED
+    select GPIO
+    help
+      Enable the lecture 6 LED sensor exercise. Fetch turns the LED on;
+      getting its state channel turns it off.
