@@ -1,6 +1,10 @@
 #include <zephyr/dt-bindings/gpio/gpio.h>
 
 / {
+    chosen {
+        zephyr,shell-uart = &uart0;
+    };
+
     aliases {
         app-led = &led_sensor;
     };

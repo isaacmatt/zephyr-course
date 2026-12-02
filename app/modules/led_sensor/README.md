@@ -31,7 +31,7 @@ The parameter updates only after a successful GPIO write. The function rejects
 a null device, a device belonging to another driver, or a device that is not
 ready before accessing its configuration or runtime data.
 
-`app/src/main.c` calls the extension with `true` and then `false` at startup,
+At tag `l6-task2`, `app/src/main.c` calls the extension with `true` and then `false` at startup,
 logging `LED ON (custom extension)` and `LED OFF (custom extension)` with a
 heartbeat delay after each call. It then continues the task 1 Sensor API loop.
 The annotated tags `l6-task1` and `l6-task2` preserve the separate submissions.
@@ -51,8 +51,11 @@ The copied board `course_nrf52840/nrf52840` also uses the same LED wiring.
 `app/app.overlay` maps the sensor to the nRF52840 DK's active-low LED0 on P0.13.
 Change that node's `gpios` property when using different hardware.
 
-The application uses only the Sensor API. It logs ON after fetch, waits
+At tag `l6-task1`, the application uses only the Sensor API. It logs ON after fetch, waits
 `CONFIG_APP_HEARTBEAT_PERIOD_MS` (500 ms by default), logs OFF and state 0 after
 channel-get, then waits again. On hardware, confirm the LED starts off and
 repeatedly lights and goes dark for the configured interval. GPIO DT helpers
 handle the active-low polarity.
+
+Lecture 7 replaces the automatic loop with interactive shell commands; see
+`app/README.md` for the current application behavior and build instructions.
