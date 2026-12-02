@@ -16,6 +16,23 @@ int main(void)
         return -ENODEV;
     }
 
+    /* Task 2: change the driver's dynamic active parameter via its extension. */
+    ret = led_sensor_set_active(led, true);
+    if (ret < 0) {
+        LOG_ERR("LED extension failed: %d", ret);
+        return ret;
+    }
+    LOG_INF("LED ON (custom extension)");
+    k_msleep(CONFIG_APP_HEARTBEAT_PERIOD_MS);
+
+    ret = led_sensor_set_active(led, false);
+    if (ret < 0) {
+        LOG_ERR("LED extension failed: %d", ret);
+        return ret;
+    }
+    LOG_INF("LED OFF (custom extension)");
+    k_msleep(CONFIG_APP_HEARTBEAT_PERIOD_MS);
+
     while (1) {
         ret = sensor_sample_fetch(led);
         if (ret < 0) {

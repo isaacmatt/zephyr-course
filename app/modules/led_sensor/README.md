@@ -1,4 +1,4 @@
-# Lecture 6 task 1: LED sensor
+# Lecture 6: LED sensor
 
 This module follows the lecture's layout: `zephyr/module.yml` registers the
 module, its root CMake and Kconfig files include the driver, and the binding
@@ -22,6 +22,20 @@ The private channel is declared in `include/our_drivers/led_sensor.h`.
 The side effect in channel-get is intentional for this homework; this is an LED
 exercise rather than a physical measurement sensor.
 
+## Task 2: custom extension
+
+`led_sensor_set_active(dev, active)` is a public, driver-specific extension
+declared in the module header and implemented in the driver. It sets the GPIO
+and changes the `active` parameter in that device's `struct led_sensor_data`.
+The parameter updates only after a successful GPIO write. The function rejects
+a null device, a device belonging to another driver, or a device that is not
+ready before accessing its configuration or runtime data.
+
+`app/src/main.c` calls the extension with `true` and then `false` at startup,
+logging `LED ON (custom extension)` and `LED OFF (custom extension)` with a
+heartbeat delay after each call. It then continues the task 1 Sensor API loop.
+The annotated tags `l6-task1` and `l6-task2` preserve the separate submissions.
+
 ## Build and run
 
 From a configured Zephyr 4.2.0 workspace:
@@ -30,6 +44,8 @@ From a configured Zephyr 4.2.0 workspace:
 west build -b course_nrf52840_scratch/nrf52840 -d build/l6-task1 app -- -DBOARD_ROOT="$PWD"
 west flash -d build/l6-task1
 ```
+
+For task 2, use `build/l6-task2` in both commands instead.
 
 The copied board `course_nrf52840/nrf52840` also uses the same LED wiring.
 `app/app.overlay` maps the sensor to the nRF52840 DK's active-low LED0 on P0.13.

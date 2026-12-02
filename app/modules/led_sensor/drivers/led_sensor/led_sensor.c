@@ -62,6 +62,21 @@ static DEVICE_API(sensor, led_sensor_api) = {
     .channel_get = led_sensor_channel_get,
 };
 
+int led_sensor_set_active(const struct device *dev, bool active)
+{
+    if (dev == NULL) {
+        return -EINVAL;
+    }
+    if (dev->api != &led_sensor_api) {
+        return -ENOTSUP;
+    }
+    if (!device_is_ready(dev)) {
+        return -ENODEV;
+    }
+
+    return led_sensor_set(dev, active);
+}
+
 static int led_sensor_init(const struct device *dev)
 {
     const struct led_sensor_config *cfg = dev->config;
