@@ -1,6 +1,10 @@
 # Build
 build
 
+# Keep the lecture 8 coverage deliverable, not Twister's build artifacts.
+/twister-out/*
+!/twister-out/coverage/
+
 # West files
 .west
 deps
